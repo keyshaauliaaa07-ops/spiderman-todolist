@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Man To-Do List</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 35px 15px;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 20%, #c8202d 0%, transparent 30%),
+                linear-gradient(135deg, #080e1c, #142b50, #243d64);
+        }
+
+        .container {
+            max-width: 930px;
+            margin: auto;
+            padding: 35px;
+            background: #ffffff;
+            border: 3px solid #c8202d;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        h1 {
+            color: #c8202d;
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .sisa {
+            background: #142b50;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 25px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .form-box {
+            background: #eaf0f8;
+            border: 2px solid #142b50;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 23px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 0;
+            padding: 14px;
+            border: 1px solid #142b50;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-weight: bold;
+        }
+
+        .btn-tambah {
+            background: #c8202d;
+            color: white;
+        }
+
+        .btn-tambah:hover {
+            background: #991b1b;
+        }
+
+        .pilihan {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 18px;
+            color: #142b50;
+        }
+
+        .prioritas {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .prioritas label {
+            background: white;
+            border: 1px solid #142b50;
+            border-radius: 20px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        input[type="date"] {
+            padding: 10px;
+            border: 1px solid #142b50;
+            border-radius: 10px;
+        }
+
+        .filter {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .filter-kiri {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter button {
+            background: white;
+            border: 1px solid #142b50;
+            color: #142b50;
+        }
+
+        .filter button.aktif {
+            background: #c8202d;
+            color: white;
+            border-color: #c8202d;
+        }
+
+        .btn-hapus-selesai {
+            background: transparent;
+            color: #c8202d;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid #cbd5e1;
+            border-left: 6px solid #142b50;
+            border-radius: 15px;
+            padding: 17px;
+            margin-bottom: 15px;
+            background: #ffffff;
+        }
+
+        .item.tinggi {
+            border-left-color: #c8202d;
+        }
+
+        .item.sedang {
+            border-left-color: #142b50;
+        }
+
+        .item.rendah {
+            border-left-color: #64748b;
+        }
+
+        .check {
+            width: 23px;
+            height: 23px;
+            cursor: pointer;
+            accent-color: #c8202d;
+        }
+
+        .isi-item {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .nama-tugas {
+            font-size: 17px;
+            color: #142b50;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .item.selesai .nama-tugas {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+
+        .info {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .badge-info {
+            padding: 6px 10px;
+            border-radius: 20px;
+        }
+
+        .badge-info.tinggi {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .badge-info.sedang {
+            color: #1e40af;
+            background: #dbeafe;
+        }
+
+        .badge-info.rendah {
+            color: #475569;
+            background: #e2e8f0;
+        }
+
+        .deadline {
+            background: #eaf0f8;
+            color: #142b50;
+        }
+
+        .deadline.terlambat {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .btn-hapus {
+            background: #fee2e2;
+            color: #c8202d;
+        }
+
+        .btn-hapus:hover {
+            background: #fecaca;
+        }
+
+        .kosong {
+            text-align: center;
+            color: #64748b;
+            padding: 25px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 22px;
+            }
+
+            .header {
+                align-items: flex-start;
+            }
+
+            .input-row {
+                flex-wrap: wrap;
+            }
+
+            .input-row button {
+                width: 100%;
+            }
+
+            .item {
+                gap: 8px;
+                padding: 12px;
+            }
+
+            .pilihan {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <div class="header">
+            <h1>🕷️ Spider-Man To-Do List! 🕸️</h1>
+            <div class="sisa" id="jumlah-sisa">
+                0 tersisa
+            </div>
+        </div>
+
+        <p class="subtitle">
+            Catat tugas kuliah, atur prioritas dan deadline.
+            Jadilah pahlawan untuk tugasmu!
+        </p>
+
+        <section class="form-box">
+
+            <div class="input-row">
+                <input
+                    type="text"
+                    id="input-tugas"
+                    placeholder="Tulis nama tugas kuliah..."
+                >
+
+                <button class="btn-tambah" id="btn-tambah">
+                    + Tambah
+                </button>
+            </div>
+
+            <div class="pilihan">
+
+                <div class="prioritas">
+                    <strong>Prioritas:</strong>
+
+                    <label>
+                        <input type="radio" name="prioritas" value="tinggi">
+                        Tinggi
+                    </label>
+
+                    <label>
+                        <input type="radio" name="prioritas" value="sedang" checked>
+                        Sedang
+                    </label>
+
+                    <label>
+                        <input type="radio" name="prioritas" value="rendah">
+                        Rendah
+                    </label>
+                </div>
+
+                <div>
+                    <strong>Deadline:</strong>
+                    <input type="date" id="deadline">
+                </div>
+
+            </div>
+        </section>
+
+        <div class="filter">
+
+            <div class="filter-kiri">
+                <button class="aktif" data-filter="semua">Semua</button>
+                <button data-filter="aktif">Aktif</button>
+                <button data-filter="selesai">Selesai</button>
+            </div>
+
+            <button class="btn-hapus-selesai" id="hapus-selesai">
+                Hapus yang selesai
+            </button>
+
+        </div>
+
+        <div id="daftar-tugas"></div>
+
+        <div class="footer">
+            🕷️ Great power comes with great responsibility! 🕸️
+        </div>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
